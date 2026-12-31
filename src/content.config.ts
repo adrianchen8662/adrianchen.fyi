@@ -34,6 +34,8 @@ const timeline = defineCollection({
       /** For a certification, when it was issued */
       start: yearMonth,
       end: yearMonth.optional(),
+      /** Set when it has already finished, so an end in the current month isn't shown as expected */
+      completed: z.boolean().default(false),
       /** Certifications only */
       expires: yearMonth.optional(),
       description: z.array(z.string()).default([]),

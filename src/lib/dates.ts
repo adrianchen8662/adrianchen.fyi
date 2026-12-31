@@ -27,14 +27,14 @@ export function formatYearMonth(value: string) {
 }
 
 /** Still going on: no end date, or one that hasn't passed yet (an expected finish) */
-export function inProgress(end: string | undefined, now = currentMonth()) {
-  return !end || monthNumber(end, 'end') >= monthNumber(now, 'end');
+export function inProgress(end: string | undefined, completed = false, now = currentMonth()) {
+  return !completed && (!end || monthNumber(end, 'end') >= monthNumber(now, 'end'));
 }
 
 /** "Sep 2023 – Present", or "Aug 2024 – Dec 2026 (expected)" while the end date is still ahead */
-export function formatRange(start: string, end?: string, now = currentMonth()) {
+export function formatRange(start: string, end?: string, completed = false, now = currentMonth()) {
   if (!end) return `${formatYearMonth(start)} – Present`;
-  return `${formatYearMonth(start)} – ${formatYearMonth(end)}${inProgress(end, now) ? ' (expected)' : ''}`;
+  return `${formatYearMonth(start)} – ${formatYearMonth(end)}${inProgress(end, completed, now) ? ' (expected)' : ''}`;
 }
 
 /** Length the way LinkedIn shows it ("2 yrs 4 mos"), counting both end months; empty for bare years */

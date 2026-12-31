@@ -10,14 +10,14 @@ const kindLabel = { work: 'Work', education: 'Education', project: 'Project', ce
 const joined = (...parts: (string | undefined)[]) => parts.filter(Boolean).join(' · ');
 
 /** How long a job has lasted; ones still going on count to today and are recounted in the browser (see the script below) */
-function length(start: string, end?: string) {
-  const ongoing = inProgress(end, now);
+function length(start: string, end?: string, completed?: boolean) {
+  const ongoing = inProgress(end, completed, now);
   return { text: formatDuration(start, ongoing ? now : end!), since: ongoing ? start : undefined };
 }
 
 /** "Issued Aug 2023 · Expires Aug 2026", or "Expired" once that month has passed */
 function issued(entry: TimelineEntry) {
-  const expiry = entry.expires && `${inProgress(entry.expires, now) ? 'Expires' : 'Expired'} ${formatYearMonth(entry.expires)}`;
+  const expiry = entry.expires && `${inProgress(entry.expires, false, now) ? 'Expires' : 'Expired'} ${formatYearMonth(entry.expires)}`;
   return joined(`Issued ${formatYearMonth(entry.start)}`, expiry);
 }
 
@@ -30,7 +30,7 @@ function header(item: TimelineItem) {
   return {
     title: entry.kind === 'education' ? entry.organization : entry.title,
     subtitle: entry.kind === 'education' ? entry.title : joined(entry.organization, entry.type),
-    range: entry.kind === 'certification' ? issued(entry) : formatRange(entry.start, entry.end),
+    range: entry.kind === 'certification' ? issued(entry) : formatRange(entry.start, entry.end, entry.completed),
     place: joined(entry.location, entry.workplace),
   };
 }
@@ -45,7 +45,7 @@ const isWork = (entry: TimelineEntry) => entry.kind === 'work';
         {year.items.map((item) => {
           const head = header(item);
           const grouped = item.entries.length > 1;
-          const total = item.kind === 'work' ? length(item.start, item.end) : undefined;
+          const total = item.kind === 'work' ? length(item.start, item.end, item.completed) : undefined;
           return (
             <li class={`timeline-item kind-${item.kind}`}>
               <article class="timeline-card">
@@ -68,12 +68,12 @@ const isWork = (entry: TimelineEntry) => entry.kind === 'work';
                 {grouped ? (
                   <ol class="timeline-roles">
                     {item.entries.map((entry) => {
-                      const roleLength = isWork(entry) ? length(entry.start, entry.end) : undefined;
+                      const roleLength = isWork(entry) ? length(entry.start, entry.end, entry.completed) : undefined;
                       return (
                         <li>
                           <h5 class="timeline-role">{entry.title}</h5>
                           <p class="timeline-meta">
-                            {formatRange(entry.start, entry.end)}{roleLength?.text && ' · '}
+                            {formatRange(entry.start, entry.end, entry.completed)}{roleLength?.text && ' · '}
                             <span data-since={roleLength?.since}>{roleLength?.text}</span>
                           </p>
                           {entry.workplace && <p class="timeline-meta">{entry.workplace}</p>}

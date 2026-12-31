@@ -94,6 +94,8 @@ Add an entry to `_data/timeline.yml`; order doesn't matter. The home page sorts 
     - C++
 ```
 
+An `end` in the current month or later shows as "(expected)"; add `completed: true` if it has already finished.
+
 `type`, `location`, `workplace`, `end`, `link` (`label` and `href`) and `image` (`src` and `alt`) are optional; the comments at the top of the file list them. For a certification, use `kind: certification`, `start` for when it was issued and `expires` for when it runs out.
 
 ## Updating the resume

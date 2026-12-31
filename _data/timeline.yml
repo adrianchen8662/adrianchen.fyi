@@ -8,6 +8,7 @@
 #   organization:  employer, school or issuer
 #   start, end:    YYYY-MM, or just YYYY. Leave out end while it's still going on, or give
 #                  the expected finish; it shows as "(expected)" until that month has passed.
+#                  Add completed: true if it finished before the month was out.
 #                  For a certification, start is when it was issued; use expires instead of end.
 #   type, location, workplace, description, skills, link, image: optional
 #                  (image: src is a path relative to this file, plus alt text describing it)
@@ -40,6 +41,7 @@
   organization: New Jersey Institute of Technology
   start: 2024-08
   end: 2026-12
+  completed: true
 
 - kind: project
   title: Purdue Open-Source Senior Design Project - Argus

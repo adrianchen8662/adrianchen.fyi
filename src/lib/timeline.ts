@@ -12,6 +12,8 @@ export interface TimelineItem {
   start: string;
   /** The latest end date; left out while one of its entries has no end */
   end?: string;
+  /** The entry with that end date has already finished */
+  completed?: boolean;
   /** Newest first */
   entries: TimelineEntry[];
 }
@@ -52,12 +54,13 @@ export async function getTimeline(): Promise<TimelineYear[]> {
       monthNumber(e.start, 'start') < monthNumber(earliest.start, 'start') ? e : earliest,
     ).start;
     item.end = item.entries[0].end;
+    item.completed = item.entries[0].completed;
   }
   items.sort(byRecency);
 
   const years: TimelineYear[] = [];
   for (const item of items) {
-    const label = inProgress(item.end) ? 'Now' : String(yearOf(item.end!));
+    const label = inProgress(item.end, item.completed) ? 'Now' : String(yearOf(item.end!));
     const last = years.at(-1);
     if (last?.label === label) last.items.push(item);
     else years.push({ label, items: [item] });
