@@ -1,0 +1,146 @@
+/* The site's design tokens: Material 3 in the "Brick" palette, shared with my Home Assistant and workout
+   dashboards. The colors are generated from four seed colors by the Home Assistant dashboard
+   (src/theme/palette.ts) and copied here by hand; the sizes are Material 3's published values.
+   Names are Material's color roles, plus --page, --card and --code. Text on a color uses its --on- partner. */
+
+@font-face {
+  font-family: Roboto;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(../assets/fonts/roboto-latin.woff2) format('woff2');
+}
+
+@font-face {
+  font-family: Roboto;
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(../assets/fonts/roboto-latin-italic.woff2) format('woff2');
+}
+
+/* Arial, sized to take the same space as Roboto, so nothing moves when Roboto arrives */
+@font-face {
+  font-family: 'Roboto Fallback';
+  src: local('Arial');
+  ascent-override: 92.49%;
+  descent-override: 24.34%;
+  line-gap-override: 0%;
+  size-adjust: 100.3%;
+}
+
+:root {
+  --primary: #9e4132;
+  --on-primary: #ffffff;
+  --primary-container: #ffdad4;
+  --on-primary-container: #7f2a1d;
+  --secondary: #76584c;
+  --on-secondary: #ffffff;
+  --secondary-container: #ffdbce;
+  --on-secondary-container: #5c4036;
+  --tertiary-container: #eee685;
+  --on-tertiary-container: #4d4800;
+  --on-surface: #1e1b16;
+  --on-surface-variant: #4b463c;
+  --surface-container: #f4ede4;
+  --surface-container-high: #eee7de;
+  --surface-container-highest: #e8e1d9;
+  --outline: #7d766b;
+  --outline-variant: #cec5b8;
+  --page: #faf3e9;
+  --card: #ffffff;
+  --code: #1e1b16;
+  color-scheme: light;
+
+  /* Shape */
+  --radius-2xs: 4px;
+  --radius-xs: 8px;
+  --radius-s: 12px;
+  --radius-m: 16px;
+  --radius-l: 20px;
+  --radius-xl: 28px;
+  --radius-full: 999px;
+
+  /* Motion and elevation */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --shadow-2: 0 1px 2px 0 rgb(0 0 0 / 30%), 0 2px 6px 2px rgb(0 0 0 / 15%);
+
+  /* Type scale. Set both: font: var(--type-x); letter-spacing: var(--type-x-track); */
+  --font: Roboto, 'Roboto Fallback', system-ui, sans-serif;
+  --type-display-medium: 500 2.8125rem/3.25rem var(--font);
+  --type-display-small: 500 2.25rem/2.75rem var(--font);
+  --type-headline-large: 500 2rem/2.5rem var(--font);
+  --type-headline-medium: 500 1.75rem/2.25rem var(--font);
+  --type-headline-small: 500 1.5rem/2rem var(--font);
+  --type-title-large: 500 1.375rem/1.75rem var(--font);
+  --type-title-medium: 500 1rem/1.5rem var(--font);
+  --type-title-medium-track: 0.009375rem;
+  --type-title-small: 500 0.875rem/1.25rem var(--font);
+  --type-title-small-track: 0.00625rem;
+  --type-body-large: 400 1rem/1.5rem var(--font);
+  --type-body-large-track: 0.03125rem;
+  --type-body-medium: 400 0.875rem/1.25rem var(--font);
+  --type-body-medium-track: 0.015625rem;
+  --type-body-small: 400 0.75rem/1rem var(--font);
+  --type-body-small-track: 0.025rem;
+  --type-label-large: 500 0.875rem/1.25rem var(--font);
+  --type-label-large-track: 0.00625rem;
+  --type-label-medium: 500 0.75rem/1rem var(--font);
+  --type-label-medium-track: 0.03125rem;
+  /* Posts are for reading, so they get a size Material doesn't have, between body and title */
+  --type-reading: 400 1.125rem/1.75rem var(--font);
+
+  /* One period of the wave from Material 3's wavy progress indicator (4px line, 3px high, 40px long), used as a mask */
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='12'%3E%3Cpath d='M-20 6C-12 10-8 10 0 6S12 2 20 6 32 10 40 6 52 2 60 6' fill='none' stroke='%23000' stroke-width='4'/%3E%3C/svg%3E") 0 50% / 40px 12px repeat-x;
+}
+
+/* Dark theme. It follows the device unless the header switch picked a theme (data-theme on <html>). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --primary: #ffb4a7;
+    --on-primary: #60130a;
+    --primary-container: #7f2a1d;
+    --on-primary-container: #ffdad4;
+    --secondary: #e5beb0;
+    --on-secondary: #432a21;
+    --secondary-container: #5c4036;
+    --on-secondary-container: #ffdbce;
+    --tertiary-container: #4d4800;
+    --on-tertiary-container: #eee685;
+    --on-surface: #e8e1d9;
+    --on-surface-variant: #cec5b8;
+    --surface-container: #221f1a;
+    --surface-container-high: #2d2a24;
+    --surface-container-highest: #38342e;
+    --outline: #979084;
+    --outline-variant: #4b463c;
+    --page: #15130e;
+    --card: #221f1a;
+    --code: #0f0d09;
+    color-scheme: dark;
+  }
+}
+
+/* Same values as above, for when the switch picks dark */
+:root[data-theme='dark'] {
+  --primary: #ffb4a7;
+  --on-primary: #60130a;
+  --primary-container: #7f2a1d;
+  --on-primary-container: #ffdad4;
+  --secondary: #e5beb0;
+  --on-secondary: #432a21;
+  --secondary-container: #5c4036;
+  --on-secondary-container: #ffdbce;
+  --tertiary-container: #4d4800;
+  --on-tertiary-container: #eee685;
+  --on-surface: #e8e1d9;
+  --on-surface-variant: #cec5b8;
+  --surface-container: #221f1a;
+  --surface-container-high: #2d2a24;
+  --surface-container-highest: #38342e;
+  --outline: #979084;
+  --outline-variant: #4b463c;
+  --page: #15130e;
+  --card: #221f1a;
+  --code: #0f0d09;
+  color-scheme: dark;
+}

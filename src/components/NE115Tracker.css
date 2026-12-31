@@ -6,58 +6,79 @@
   left: 50%;
   width: min(1560px, calc(100vw - 48px));
   transform: translateX(-50%);
-  padding: 20px;
-  font-size: 1rem;
-  line-height: 1.4;
 }
 
-/* ---------- progress ---------- */
+@media (max-width: 619px) {
+  .ne {
+    width: calc(100vw - 32px);
+  }
+}
+
+/* ---------- progress: a wave for what's done, a line for what's left ---------- */
 
 .ne-progress-bar {
+  position: relative;
   height: 12px;
-  overflow: hidden;
-  background: var(--chip-background);
-  border-radius: 6px;
 }
 
-.ne-progress-fill {
-  height: 100%;
-  min-width: 0;
-  background: var(--terra-cotta);
-  border-radius: 6px;
+.ne-progress-bar::before,
+.ne-progress-bar::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
 }
 
-.ne-lists {
+.ne-progress-bar::before {
+  left: 0;
+  width: var(--done);
+  height: 12px;
+  background: var(--secondary);
+  -webkit-mask: var(--wave);
+  mask: var(--wave);
+}
+
+.ne-progress-bar::after {
+  right: 0;
+  left: calc(var(--done) + 6px);
+  height: 4px;
+  background: var(--secondary-container);
+  border-radius: 2px;
+}
+
+.ne .ne-lists {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 22px;
-  margin: 10px 0 0;
+  gap: 4px 24px;
+  margin: 12px 0 0;
   padding: 0;
   list-style: none;
-  font-size: .9em;
+}
+
+.ne-lists li {
+  margin: 0;
 }
 
 .ne-lists strong {
-  color: var(--accent-text);
+  font-weight: 500;
 }
 
 .ne-lists span {
-  color: var(--text-muted);
+  color: var(--on-surface-variant);
 }
 
 /* ---------- map ---------- */
 
 .ne-map-frame {
   position: relative;
-  margin: 18px 0;
-  border: 1px solid var(--rule);
-  border-radius: 6px;
+  margin: 20px 0;
   overflow: hidden;
+  border-radius: var(--radius-l);
 }
 
 .ne-map {
   height: 460px;
-  background: var(--chip-background);
+  background: var(--surface-container-highest);
 }
 
 /* Without JavaScript the map never loads; don't leave an empty box */
@@ -66,79 +87,116 @@
 }
 
 @media (max-width: 619px) {
-  .ne {
-    padding: 14px;
-  }
-
   .ne-map {
     height: 340px;
   }
 }
 
-.ne-legend {
+.ne .ne-legend {
   position: absolute;
-  right: 10px;
-  bottom: 24px;
+  right: 12px;
+  bottom: 28px;
   z-index: 500;
   display: flex;
-  gap: 14px;
+  gap: 16px;
   margin: 0;
-  padding: 5px 10px;
+  padding: 8px 16px;
   list-style: none;
-  font-size: .85em;
-  color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: 4px;
+  font: var(--type-label-medium);
+  letter-spacing: var(--type-label-medium-track);
+  background: var(--card);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-2);
 }
 
 .ne-legend li {
   display: flex;
   align-items: center;
   gap: 6px;
+  margin: 0;
 }
 
+/* The map's credits take two lines on a phone */
+@media (max-width: 619px) {
+  .ne .ne-legend {
+    bottom: 44px;
+  }
+}
+
+/* Same colors as the markers on the map (MARKER_COLORS in NE115Tracker.tsx) */
 .ne-dot {
   display: inline-block;
   width: 12px;
   height: 12px;
-  box-sizing: border-box;
   background: #fff;
-  border: 2px solid var(--terra-cotta);
+  border: 2px solid #9e4132;
   border-radius: 50%;
 }
 
 .ne-dot-attempted {
-  background: var(--light-golden-olive);
-  border-color: var(--rosewood);
+  background: #eee685;
+  border-color: #4d4800;
 }
 
 .ne-dot-hiked {
-  background: var(--rosewood);
+  background: #9e4132;
   border-color: #fff;
-  box-shadow: 0 0 0 1px var(--rosewood);
+  box-shadow: 0 0 0 1px #9e4132;
 }
 
 .ne-popup {
   display: grid;
-  gap: 2px;
+  gap: 4px;
   min-width: 190px;
-  font: .9rem/1.35 var(--font);
+  font: var(--type-body-medium);
+  letter-spacing: var(--type-body-medium-track);
 }
 
 .ne-popup strong {
-  font-size: 1.05em;
-}
-
-.ne-popup-also {
-  color: #666;
+  font: var(--type-title-medium);
 }
 
 .ne-popup em {
-  margin-top: 2px;
-  font-style: normal;
-  font-weight: 600;
-  color: var(--terra-cotta);
+  font: var(--type-label-large);
+}
+
+/* The map is a grid of images; the rounded corners that posts give images would leave holes in it */
+.prose .leaflet-container img {
+  border-radius: 0;
+}
+
+/* The map and its popups stay light in either theme, so they keep the light theme's colors */
+.leaflet-container {
+  font-family: var(--font);
+  letter-spacing: 0;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  color: #1e1b16;
+  background: #fff;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: var(--radius-m);
+}
+
+.leaflet-container a {
+  color: #9e4132;
+}
+
+.leaflet-container .leaflet-bar {
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-s);
+  box-shadow: var(--shadow-2);
+}
+
+.leaflet-container .leaflet-bar a {
+  width: 40px;
+  height: 40px;
+  color: #4b463c;
+  line-height: 40px;
 }
 
 /* ---------- filters ---------- */
@@ -146,8 +204,8 @@
 .ne-filters {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 10px 12px;
-  align-items: end;
+  gap: 12px;
+  align-items: center;
 }
 
 .ne-filters .ne-search {
@@ -160,48 +218,82 @@
   }
 }
 
-.ne-filters label {
-  display: grid;
-  gap: 3px;
+/* Material's filled text field, with its label inside */
+.ne-field {
+  position: relative;
   min-width: 0;
-  font-size: .85em;
-  color: var(--text-muted);
+  height: 56px;
+  background: var(--surface-container-highest);
+  border-bottom: 1px solid var(--on-surface-variant);
+  border-radius: var(--radius-2xs) var(--radius-2xs) 0 0;
 }
 
-.ne-filters input,
-.ne-filters select,
-.ne-reset {
-  box-sizing: border-box;
+.ne-field > span {
+  position: absolute;
+  top: 8px;
+  left: 16px;
+  font: var(--type-body-small);
+  letter-spacing: var(--type-body-small-track);
+  color: var(--on-surface-variant);
+  pointer-events: none;
+}
+
+.ne-field input,
+.ne-field select {
   width: 100%;
-  padding: 7px 8px;
-  font: inherit;
-  font-size: 1rem;
-  color: var(--text);
-  background: var(--background);
-  border: 1px solid var(--rule);
-  border-radius: 3px;
+  height: 55px;
+  padding: 24px 16px 8px;
+  font: var(--type-body-large);
+  color: var(--on-surface);
+  text-overflow: ellipsis;
+  appearance: none;
+  background: none;
+  border: 0;
+  border-radius: inherit;
+  outline: 0;
+}
+
+.ne-field input::placeholder {
+  color: var(--on-surface-variant);
+  opacity: 1;
+}
+
+.ne-field option {
+  background: var(--card);
+}
+
+.ne-select select {
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+.ne-select::after {
+  content: "";
+  position: absolute;
+  top: 26px;
+  right: 14px;
+  border: 5px solid transparent;
+  border-top-color: var(--on-surface-variant);
+  border-bottom: 0;
+  pointer-events: none;
+}
+
+.ne-field:focus-within {
+  border-bottom-color: var(--primary);
+  box-shadow: inset 0 -2px var(--primary);
+}
+
+.ne-field:focus-within > span {
+  color: var(--primary);
 }
 
 .ne-reset {
-  width: auto;
-  color: #fff;
-  cursor: pointer;
-  background: var(--rosewood);
+  justify-self: start;
 }
 
-.ne-reset:hover:not(:disabled) {
-  background: var(--terra-cotta);
-}
-
-.ne-reset:disabled {
-  cursor: default;
-  opacity: .45;
-}
-
-.ne-count {
-  margin: 14px 0 8px;
-  font-size: .9em;
-  color: var(--text-muted);
+.diagram .ne-count {
+  margin: 20px 0 8px;
+  color: var(--on-surface-variant);
 }
 
 /* ---------- table ---------- */
@@ -209,27 +301,24 @@
 .ne-table-wrap {
   max-height: 640px;
   overflow: auto;
-  border: 1px solid var(--rule);
-  border-radius: 6px;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-m);
 }
 
 .ne .ne-table {
   display: table;
   width: 100%;
+  max-width: none;
   margin: 0;
   overflow: visible;
-  font-size: .88rem;
-  line-height: 1.4;
-  border-collapse: collapse;
+  border-radius: 0;
 }
 
 .ne .ne-table th,
 .ne .ne-table td {
-  padding: 6px 8px;
-  text-align: left;
+  padding: 12px;
   white-space: nowrap;
-  vertical-align: top;
-  border-bottom: 1px solid var(--rule);
+  background: var(--card);
 }
 
 /* Park names and routes are long; let them wrap */
@@ -242,34 +331,43 @@
   position: sticky;
   top: 0;
   z-index: 2;
+  background: var(--surface-container-high);
+}
+
+/* Headers that sort are filled by their button */
+.ne .ne-table thead th:has(button) {
   padding: 0;
-  white-space: nowrap;
-  background: var(--chip-background);
 }
 
 .ne .ne-table thead button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
+  gap: 4px;
   width: 100%;
-  padding: 9px 8px;
-  font: inherit;
-  font-weight: 600;
-  color: var(--chip-text);
+  min-height: 48px;
+  padding: 0 12px;
   text-align: left;
-  cursor: pointer;
   background: none;
   border: 0;
+  --icon-size: 18px;
 }
 
 .ne .ne-table thead button:hover {
-  background: rgba(0, 0, 0, .06);
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.ne .ne-table button:focus-visible {
+  outline-offset: -3px;
 }
 
 .ne-arrow {
-  font-size: .75em;
-  opacity: .55;
+  opacity: .6;
+}
+
+.ne .ne-table th[aria-sort="ascending"],
+.ne .ne-table th[aria-sort="descending"] {
+  color: var(--on-surface);
 }
 
 .ne .ne-table th[aria-sort="ascending"] .ne-arrow,
@@ -282,12 +380,6 @@
   left: 0;
   z-index: 1;
   min-width: 220px;
-  font-weight: 400;
-  background: var(--surface);
-}
-
-.ne .ne-table tbody tr td {
-  background: var(--surface);
 }
 
 .ne .ne-table .ne-num {
@@ -302,24 +394,31 @@
 
 .ne .ne-table small {
   display: block;
-  color: var(--text-muted);
-  font-size: .85em;
+  margin-top: 2px;
+  font: var(--type-body-small);
+  letter-spacing: var(--type-body-small-track);
+  color: var(--on-surface-variant);
 }
 
 .ne-peak {
   padding: 0;
-  font: inherit;
-  font-weight: 600;
-  color: var(--link);
+  font: var(--type-title-small);
+  letter-spacing: var(--type-title-small-track);
+  color: var(--primary);
   text-align: left;
-  cursor: pointer;
   background: none;
   border: 0;
 }
 
 .ne-peak:hover {
-  color: var(--link-hover);
   text-decoration: underline;
+}
+
+/* The whole cell selects its peak, not only the name */
+.ne-table tbody th .ne-peak::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 
 .ne .ne-table small.ne-route {
@@ -329,68 +428,47 @@
 
 .ne-status {
   display: inline-block;
-  padding: 1px 8px;
+  padding: 4px 10px;
+  font: var(--type-label-medium);
+  letter-spacing: var(--type-label-medium-track);
   white-space: nowrap;
-  border-radius: 10px;
+  border-radius: var(--radius-full);
 }
 
 .ne-status-hiked {
-  color: #fff;
-  background: var(--rosewood);
+  color: var(--on-primary);
+  background: var(--primary);
 }
 
 .ne-status-attempted {
-  color: #3b2e00;
-  background: var(--light-golden-olive);
+  color: var(--on-tertiary-container);
+  background: var(--tertiary-container);
 }
 
 .ne-status-to-hike {
-  color: var(--text-muted);
-  border: 1px solid var(--rule);
+  color: var(--on-surface-variant);
+  box-shadow: inset 0 0 0 1px var(--outline-variant);
 }
 
-.ne-selected th,
-.ne-selected td {
-  background: var(--chip-background) !important;
+.ne .ne-table .ne-selected :is(th, td) {
+  background: var(--secondary-container);
 }
 
-.ne-empty {
+.ne .ne-table .ne-empty {
   padding: 24px;
+  color: var(--on-surface-variant);
   text-align: center;
-  color: var(--text-muted);
-}
-
-:focus-visible.ne-table-wrap,
-.ne-table-wrap:focus-visible {
-  outline: 2px solid var(--moss-green);
-  outline-offset: 2px;
-}
-
-/* The map and its popups stay light in either theme, so they keep their own text color */
-.leaflet-container {
-  font-family: var(--font);
-}
-
-.leaflet-popup-content-wrapper,
-.leaflet-popup-tip {
-  color: #333;
-  background: #fff;
-}
-
-.leaflet-container a {
-  color: var(--terra-cotta);
 }
 
 /* Shown only where the table is likely to need sideways scrolling */
-.ne-hint {
+.diagram .ne-hint {
   display: none;
   margin: 0 0 8px;
-  font-size: .85em;
-  color: var(--text-muted);
+  color: var(--on-surface-variant);
 }
 
 @media (max-width: 899px) {
-  .ne-hint {
+  .diagram .ne-hint {
     display: block;
   }
 }
@@ -402,47 +480,40 @@
 
 /* ---------- hike log ---------- */
 
-.ne-log-title {
-  margin: 1.6em 0 .6em;
-  font-size: 1.15em;
-  font-weight: 600;
+.diagram .ne-log-title {
+  margin: 32px 0 12px;
+  font: var(--type-title-large);
 }
 
-.ne-empty-log {
+.diagram .ne-empty-log {
   margin: 0;
-  color: var(--text-muted);
+  color: var(--on-surface-variant);
 }
 
 .ne-log-wrap {
   max-height: 420px;
 }
 
-.ne-log td {
-  background: var(--surface);
-}
-
-/* The log's headers don't sort, so they have no button to carry the padding */
-.ne-log thead th {
-  padding: 9px 8px;
-  font-weight: 600;
-  color: var(--chip-text);
-}
-
-.ne-log td.ne-log-route {
+.ne .ne-log td.ne-log-route {
   min-width: 260px;
   white-space: normal;
 }
 
 .ne-log td.ne-log-route strong {
   display: block;
+  font: var(--type-title-small);
 }
 
-.ne-log td.ne-log-peaks {
+.ne .ne-log td.ne-log-peaks {
   min-width: 140px;
   white-space: normal;
 }
 
 .ne-log-peak {
   display: block;
-  font-weight: 400;
+  min-height: 24px;
+}
+
+.ne-log-peak + .ne-log-peak {
+  margin-top: 8px;
 }

@@ -4,7 +4,7 @@ import NowPlayingCard from '../components/NowPlayingCard';
 import MostPlayed from '../components/MostPlayed';
 import { LISTENBRAINZ_USER, PROFILES } from '../site';
 ---
-<PageLayout title="About" descriptionHtml="The man himself!">
+<PageLayout title="About" descriptionHtml="The man himself!" wide>
   <div class="about">
     <div class="about-text">
       <p class="about-lead">
@@ -16,7 +16,7 @@ import { LISTENBRAINZ_USER, PROFILES } from '../site';
 
       <ul class="about-profiles" aria-label="Elsewhere">
         {PROFILES.map((profile) => (
-          <li><a href={profile.href} target="_blank" rel="noopener noreferrer">{profile.name}</a></li>
+          <li><a class="button quiet" href={profile.href} target="_blank" rel="noopener noreferrer">{profile.name}</a></li>
         ))}
       </ul>
     </div>

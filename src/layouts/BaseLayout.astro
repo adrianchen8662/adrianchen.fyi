@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import roboto from '../assets/fonts/roboto-latin.woff2?url';
 import SiteNav from '../components/SiteNav.astro';
 import Footer from '../components/Footer.astro';
 import { GA_MEASUREMENT_ID, NAV, SITE } from '../site';
@@ -36,6 +37,7 @@ const analyticsHost = Astro.site?.hostname;
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <link rel="preload" as="font" type="font/woff2" href={roboto} crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name}'s blog posts`} href="/feed.xml" />

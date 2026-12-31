@@ -4,7 +4,9 @@
 // only fetched when this is on screen). The map shows exactly the peaks the table shows.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Map as LeafletMap, CircleMarker, LayerGroup } from 'leaflet';
+import { arrowDownward, arrowUpward, unfoldMore } from '../lib/icons';
 import type { Hike, Peak, Status } from '../lib/ne115';
+import Icon from './Icon';
 import 'leaflet/dist/leaflet.css';
 import './NE115Tracker.css';
 
@@ -83,11 +85,11 @@ function popupHtml(peak: Peak): string {
   );
 }
 
-// Hiked: solid dark. Attempted: golden. Still to hike: hollow
+// Hiked: solid. Attempted: yellow. Still to hike: hollow. The map is light in either theme, so these are too.
 const MARKER_COLORS: Record<Status, { color: string; fillColor: string }> = {
-  hiked: { color: '#fff', fillColor: '#6e332d' },
-  attempted: { color: '#6e332d', fillColor: '#c5a550' },
-  'to-hike': { color: '#983c2e', fillColor: '#fff' },
+  hiked: { color: '#fff', fillColor: '#9e4132' },
+  attempted: { color: '#4d4800', fillColor: '#eee685' },
+  'to-hike': { color: '#9e4132', fillColor: '#fff' },
 };
 
 const markerStyle = (peak: Peak, selected: boolean) => ({
@@ -242,9 +244,7 @@ export default function NE115Tracker({ peaks, hikes }: { peaks: Peak[]; hikes: H
       </figcaption>
 
       <div className="ne-progress" role="img" aria-label={`${hiked} of ${total} peaks hiked${attempted > 0 ? `, ${attempted} attempted` : ''}`}>
-        <div className="ne-progress-bar">
-          <div className="ne-progress-fill" style={{ width: `${(hiked / total) * 100}%` }} />
-        </div>
+        <div className="ne-progress-bar" style={{ '--done': `${(hiked / total) * 100}%` } as React.CSSProperties} />
         <ul className="ne-lists">
           {lists.map((l) => (
             <li key={l.name}>
@@ -270,7 +270,7 @@ export default function NE115Tracker({ peaks, hikes }: { peaks: Peak[]; hikes: H
       </div>
 
       <form className="ne-filters" onSubmit={(e) => e.preventDefault()} aria-label="Filter the peaks">
-        <label className="ne-search">
+        <label className="ne-field ne-search">
           <span>Search</span>
           <input
             type="search"
@@ -279,7 +279,7 @@ export default function NE115Tracker({ peaks, hikes }: { peaks: Peak[]; hikes: H
             onChange={(e) => setFilter('search', e.target.value)}
           />
         </label>
-        <label>
+        <label className="ne-field ne-select">
           <span>Status</span>
           <select value={filters.status} onChange={(e) => setFilter('status', e.target.value as Filters['status'])}>
             <option value="">All</option>
@@ -288,7 +288,7 @@ export default function NE115Tracker({ peaks, hikes }: { peaks: Peak[]; hikes: H
             <option value="to-hike">To hike</option>
           </select>
         </label>
-        <label>
+        <label className="ne-field ne-select">
           <span>State</span>
           <select value={filters.state} onChange={(e) => setFilter('state', e.target.value as Filters['state'])}>
             <option value="">All</option>
@@ -299,7 +299,7 @@ export default function NE115Tracker({ peaks, hikes }: { peaks: Peak[]; hikes: H
             ))}
           </select>
         </label>
-        <label>
+        <label className="ne-field ne-select">
           <span>List</span>
           <select value={filters.list} onChange={(e) => setFilter('list', e.target.value)}>
             <option value="">All</option>
@@ -310,7 +310,7 @@ export default function NE115Tracker({ peaks, hikes }: { peaks: Peak[]; hikes: H
             ))}
           </select>
         </label>
-        <label>
+        <label className="ne-field ne-select">
           <span>Park / forest</span>
           <select value={filters.park} onChange={(e) => setFilter('park', e.target.value)}>
             <option value="">All</option>
@@ -321,7 +321,7 @@ export default function NE115Tracker({ peaks, hikes }: { peaks: Peak[]; hikes: H
             ))}
           </select>
         </label>
-        <label>
+        <label className="ne-field ne-select">
           <span>Trail</span>
           <select value={filters.trail} onChange={(e) => setFilter('trail', e.target.value as Filters['trail'])}>
             <option value="">All</option>
@@ -329,7 +329,7 @@ export default function NE115Tracker({ peaks, hikes }: { peaks: Peak[]; hikes: H
             <option value="unmarked">Herd path or bushwhack</option>
           </select>
         </label>
-        <button type="button" className="ne-reset" disabled={!filtered} onClick={() => setFilters(NO_FILTERS)}>
+        <button type="button" className="button quiet ne-reset" disabled={!filtered} onClick={() => setFilters(NO_FILTERS)}>
           Reset
         </button>
       </form>
@@ -355,9 +355,7 @@ export default function NE115Tracker({ peaks, hikes }: { peaks: Peak[]; hikes: H
                   >
                     <button type="button" onClick={() => sortBy(column.key)}>
                       {column.label}
-                      <span aria-hidden="true" className="ne-arrow">
-                        {active ? (sort.descending ? '▼' : '▲') : '↕'}
-                      </span>
+                      <Icon path={active ? (sort.descending ? arrowDownward : arrowUpward) : unfoldMore} className="ne-arrow" />
                     </button>
                   </th>
                 );

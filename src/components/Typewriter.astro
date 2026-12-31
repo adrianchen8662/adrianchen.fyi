@@ -12,7 +12,7 @@ const spoken = `${prefix} ${phrases.map((p) => p.replace(/\.$/, '')).join(', ')}
 <!-- Starts with the first phrase in full, so the page reads correctly before the script runs -->
 <h1 data-typewriter data-phrases={JSON.stringify(phrases)}>
   <span class="sr-only">{spoken}</span>
-  <span aria-hidden="true">{prefix} <span data-typed>{phrases[0]}</span><span class="caret"></span></span>
+  <span aria-hidden="true">{prefix} <span class="hero-phrase"><span data-typed>{phrases[0]}</span><span class="caret"></span></span></span>
 </h1>
 
 <script>

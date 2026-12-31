@@ -1,5 +1,7 @@
 ---
 import { Image } from 'astro:assets';
+import Icon from './Icon';
+import { arrowForward } from '../lib/icons';
 import type { TimelineEntry } from '../lib/timeline';
 
 interface Props {
@@ -15,4 +17,4 @@ const { description, skills, link, image } = Astro.props.entry;
 {skills.length > 0 && (
   <p class="timeline-skills">{skills.map((skill) => <span class="chip">{skill}</span>)}</p>
 )}
-{link && <p class="timeline-link"><a href={link.href}>{link.label} &rarr;</a></p>}
+{link && <p class="timeline-link"><a class="button quiet" href={link.href}>{link.label} <Icon path={arrowForward} /></a></p>}

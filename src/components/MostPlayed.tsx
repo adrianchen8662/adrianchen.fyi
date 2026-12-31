@@ -3,7 +3,9 @@
 // behind imported listens, and refreshes the counts every 15 minutes.
 import { useEffect, useState, type ReactNode } from 'react';
 import { ago, getMostPlayed, type Snapshot } from '../lib/api';
+import { musicNote } from '../lib/icons';
 import { RANGES, type Range } from '../lib/most-played';
+import Icon from './Icon';
 import './MostPlayed.css';
 
 const SKELETON_ROWS = 5;
@@ -12,7 +14,7 @@ const plural = (n: number, word: string) => `${n.toLocaleString('en-US')} ${word
 
 function Cover({ src }: { src?: string | null }) {
   const [failed, setFailed] = useState(false);
-  if (!src || failed) return <span className="mp-cover mp-cover-fallback" aria-hidden="true">&#9834;</span>;
+  if (!src || failed) return <span className="mp-cover mp-cover-fallback"><Icon path={musicNote} /></span>;
   return <img className="mp-cover" src={src} alt="" width={48} height={48} loading="lazy" onError={() => setFailed(true)} />;
 }
 
@@ -129,9 +131,9 @@ export default function MostPlayed({ username }: { username: string }) {
     <div className="most-played">
       <div className="mp-toolbar">
         <p className="mp-summary" aria-live="polite">{summary}</p>
-        <div className="mp-ranges" role="group" aria-label="Time range">
+        <div className="segments" role="group" aria-label="Time range">
           {RANGES.map((r) => (
-            <button key={r.id} type="button" aria-pressed={r === range} onClick={() => setRange(r)}>
+            <button key={r.id} type="button" className="segment" aria-pressed={r === range} onClick={() => setRange(r)}>
               {r.label}
             </button>
           ))}

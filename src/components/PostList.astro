@@ -1,5 +1,7 @@
 ---
+import Icon from './Icon';
 import PostMeta from './PostMeta.astro';
+import { arrowForward } from '../lib/icons';
 import { excerpt, postUrl, type Post } from '../lib/posts';
 
 interface Props {
@@ -13,11 +15,11 @@ const { posts } = Astro.props;
 ) : (
   <ul class="post-list">
     {posts.map((post) => (
-      <li>
+      <li class="post-card">
         <h2><a href={postUrl(post)}>{post.data.title}</a></h2>
         <PostMeta post={post} />
         {excerpt(post) && <p class="lead">{excerpt(post)}</p>}
-        <a class="button" href={postUrl(post)}>Read More</a>
+        <a class="button quiet" href={postUrl(post)}>Read More <Icon path={arrowForward} /></a>
       </li>
     ))}
   </ul>

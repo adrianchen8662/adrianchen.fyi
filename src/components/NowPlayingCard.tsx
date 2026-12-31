@@ -28,6 +28,8 @@
 */
 import { useEffect, useState } from 'react';
 import { ago, fetchJSON, getNowPlaying, type NowPlaying } from '../lib/api';
+import { musicNote } from '../lib/icons';
+import Icon from './Icon';
 import './NowPlayingCard.css';
 
 const REFRESH_MS = 20000;
@@ -71,7 +73,7 @@ function Cover({ playing }: { playing: NowPlaying }) {
     };
   }, []);
 
-  if (!src || failed) return <div className="lb-art lb-art-fallback">&#9834;</div>;
+  if (!src || failed) return <div className="lb-art lb-art-fallback"><Icon path={musicNote} /></div>;
   return <img className="lb-art" alt="" src={src} onError={() => setFailed(true)} />;
 }
 

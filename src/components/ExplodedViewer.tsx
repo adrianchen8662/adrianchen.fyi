@@ -6,6 +6,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Dim, Model, Part, Shape, Solid, Status } from '../lib/exploded-view-types';
 import { badgeShapes } from '../lib/badge';
 import { clippedRect } from '../lib/geometry';
+import { add, fullscreen, fullscreenExit, remove } from '../lib/icons';
+import Icon from './Icon';
 import type { SceneApi, ViewName } from './exploded-three';
 import './ExplodedViewer.css';
 
@@ -436,7 +438,7 @@ export default function ExplodedViewer({ model }: { model: Model }) {
             <button
               key={name}
               type="button"
-              className="ev-part"
+              className="chip-button ev-part"
               aria-pressed={pose === name}
               onClick={() => {
                 setPose(name);
@@ -447,13 +449,13 @@ export default function ExplodedViewer({ model }: { model: Model }) {
             </button>
           ))}
           <span className="ev-zoom" role="group" aria-label="Zoom">
-            <button type="button" className="ev-part" aria-label="Zoom out" onClick={() => gl.zoomBy(1 / 1.5)}>
-              &minus;
+            <button type="button" className="icon-button" aria-label="Zoom out" onClick={() => gl.zoomBy(1 / 1.5)}>
+              <Icon path={remove} />
             </button>
-            <button type="button" className="ev-part" aria-label="Zoom in" onClick={() => gl.zoomBy(1.5)}>
-              +
+            <button type="button" className="icon-button" aria-label="Zoom in" onClick={() => gl.zoomBy(1.5)}>
+              <Icon path={add} />
             </button>
-            <button type="button" className="ev-part" onClick={() => gl.resetZoom()} disabled={Math.abs(zoom - 1) < 0.01}>
+            <button type="button" className="chip-button ev-part" onClick={() => gl.resetZoom()} disabled={Math.abs(zoom - 1) < 0.01}>
               Fit
             </button>
             <span className="ev-zoom-level" aria-hidden="true">
@@ -464,11 +466,12 @@ export default function ExplodedViewer({ model }: { model: Model }) {
       )}
 
       <div className="ev-controls">
-        <button type="button" className="ev-button" onClick={() => animateTo(exploded ? 0 : 1)}>
+        <button type="button" className="button ev-button" onClick={() => animateTo(exploded ? 0 : 1)}>
           {exploded ? 'Assemble' : 'Explode'}
         </button>
         <label className="ev-slider">
           <span>Take apart</span>
+          <span className="ev-track" style={{ '--at': t } as React.CSSProperties}>
           <input
             type="range"
             min={0}
@@ -479,8 +482,10 @@ export default function ExplodedViewer({ model }: { model: Model }) {
               move(Number(e.target.value) / 100);
             }}
           />
+          </span>
         </label>
-        <button type="button" className="ev-button" aria-pressed={full} onClick={toggleFull}>
+        <button type="button" className="button quiet ev-button" aria-pressed={full} onClick={toggleFull}>
+          <Icon path={full ? fullscreenExit : fullscreen} />
           {full ? 'Exit fullscreen' : 'Fullscreen'}
         </button>
       </div>
@@ -492,7 +497,7 @@ export default function ExplodedViewer({ model }: { model: Model }) {
           <li key={part.id}>
             <button
               type="button"
-              className="ev-part"
+              className="chip-button ev-part"
               aria-pressed={pinned === part.id}
               onClick={() => select(part.id)}
               {...hoverProps(part.id)}

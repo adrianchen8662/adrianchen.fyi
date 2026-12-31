@@ -367,12 +367,12 @@ export function createScene(container: HTMLElement, model: Model, callbacks: Sce
   }
 
   // ---- theme ----
-  let linkColor = new Color('#983c2e');
+  let linkColor = new Color('#9e4132');
   const applyTheme = () => {
     const root = document.documentElement;
     const dark = root.dataset.theme === 'dark' || (root.dataset.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
     for (const { material, look } of themed) material.color.set(dark ? BLACK_DARK : look.color);
-    const link = getComputedStyle(container).getPropertyValue('--link').trim();
+    const link = getComputedStyle(container).getPropertyValue('--primary').trim();
     if (link) linkColor = new Color(link);
     for (const node of nodes.values()) {
       for (const line of node.lines) line.color.set(dark ? 0xf1ead6 : 0x000000);

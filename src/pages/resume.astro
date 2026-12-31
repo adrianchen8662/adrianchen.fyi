@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
+import Icon from '../components/Icon';
 import PageLayout from '../layouts/PageLayout.astro';
+import { download } from '../lib/icons';
 import preview from '../assets/resume-preview.png';
 
 // To update: replace public/Adrian-Chen-Resume.pdf, regenerate the preview, and change the date (see the README)
@@ -12,7 +14,7 @@ const updated = 'October 5, 2026';
   descriptionHtml={`Last updated ${updated}`}
   metaDescription="Adrian Chen's resume: Software Engineer at ASRC Federal Mission Solutions, B.S. in Computer Engineering from Purdue, M.S. in Computer Science from NJIT."
 >
-  <p class="resume-actions"><a class="button" href={pdf} download>Download PDF</a></p>
+  <p class="resume-actions"><a class="button" href={pdf} download><Icon path={download} /> Download PDF</a></p>
   <!-- Browsers that can't show PDFs inline, like most phones, get the preview image, which opens the PDF -->
   <object class="resume" data={`${pdf}#toolbar=0&navpanes=0&view=FitH`} type="application/pdf" aria-label="Adrian Chen's resume, as a PDF">
     <a href={pdf}>
@@ -20,7 +22,7 @@ const updated = 'October 5, 2026';
         class="resume-preview"
         src={preview}
         alt="Preview of Adrian Chen's resume. Open it to read the PDF."
-        sizes="(min-width: 940px) 900px, 100vw"
+        sizes="(min-width: 840px) 800px, 100vw"
       />
     </a>
   </object>

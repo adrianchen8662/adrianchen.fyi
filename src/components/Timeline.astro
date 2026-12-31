@@ -1,11 +1,14 @@
 ---
+import Icon from './Icon';
 import TimelineDetails from './TimelineDetails.astro';
 import { currentMonth, formatDuration, formatRange, formatYearMonth, inProgress } from '../lib/dates';
+import { build, school, work, workspacePremium } from '../lib/icons';
 import { getTimeline, type TimelineEntry, type TimelineItem } from '../lib/timeline';
 
 const years = await getTimeline();
 const now = currentMonth();
 const kindLabel = { work: 'Work', education: 'Education', project: 'Project', certification: 'Certification' };
+const kindIcon = { work, education: school, project: build, certification: workspacePremium };
 
 const joined = (...parts: (string | undefined)[]) => parts.filter(Boolean).join(' · ');
 
@@ -48,6 +51,7 @@ const isWork = (entry: TimelineEntry) => entry.kind === 'work';
           const total = item.kind === 'work' ? length(item.start, item.end, item.completed) : undefined;
           return (
             <li class={`timeline-item kind-${item.kind}`}>
+              <span class="timeline-marker"><Icon path={kindIcon[item.kind]} /></span>
               <article class="timeline-card">
                 <p class="timeline-kind">{kindLabel[item.kind]}</p>
                 <h4 class="timeline-title">{head.title}</h4>

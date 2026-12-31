@@ -55,11 +55,13 @@
   visibility: hidden;
 }
 
+/* 16px between rows, so the chips' 48px touch targets don't overlap */
 .ev-views {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
+  align-items: center;
+  gap: 16px 8px;
+  margin-top: 16px;
 }
 
 .ev-svg {
@@ -100,7 +102,7 @@
 }
 
 .ev-active:not(.ev-curved):not(.ev-decal) {
-  stroke: var(--link);
+  stroke: var(--primary);
   stroke-width: 1.6px;
 }
 
@@ -177,34 +179,13 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 20px;
-  margin-top: 12px;
+  gap: 8px 16px;
+  margin-top: 16px;
 }
 
-.ev-button,
-.ev-part {
-  padding: 6px 14px;
-  font: inherit;
-  color: var(--text);
-  background: var(--chip-background);
-  border: 1px solid var(--rule);
-  border-radius: 6px;
-  cursor: pointer;
-}
-
+/* As wide as its longer label, so it doesn't change size when pressed */
 .ev-button {
-  min-width: 6.5em;
-}
-
-.ev-button:hover,
-.ev-part:hover {
-  border-color: var(--link);
-}
-
-.ev-part[aria-pressed="true"] {
-  color: var(--surface);
-  background: var(--link);
-  border-color: var(--link);
+  min-width: 104px;
 }
 
 .ev-slider {
@@ -212,53 +193,124 @@
   flex: 1 1 220px;
   align-items: center;
   gap: 12px;
+  font: var(--type-label-large);
+  letter-spacing: var(--type-label-large-track);
+}
+
+/* On a phone, the buttons share a row and the slider gets its own */
+@media (max-width: 619px) {
+  .ev-controls {
+    justify-content: space-between;
+  }
+
+  .ev-slider {
+    flex-basis: 100%;
+    order: 1;
+  }
+}
+
+/* The slider: a wave up to the handle, then a plain line. --at is its value, 0 to 1. */
+.ev-track {
+  --handle: calc(2px + var(--at) * (100% - 4px));
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+}
+
+.ev-track::before,
+.ev-track::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.ev-track::before {
+  left: 0;
+  width: max(0px, calc(var(--handle) - 6px));
+  height: 12px;
+  background: var(--primary);
+  -webkit-mask: var(--wave);
+  mask: var(--wave);
+}
+
+.ev-track::after {
+  right: 0;
+  left: min(100%, calc(var(--handle) + 6px));
+  height: 4px;
+  background: var(--secondary-container);
+  border-radius: 2px;
 }
 
 .ev-slider input {
-  flex: 1;
-  min-width: 0;
-  accent-color: var(--link);
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 48px;
+  margin: 0;
+  appearance: none;
+  cursor: pointer;
+  background: none;
+  border-radius: var(--radius-xs);
+}
+
+.ev-slider input::-webkit-slider-thumb {
+  width: 4px;
+  height: 28px;
+  appearance: none;
+  background: var(--primary);
+  border: 0;
+  border-radius: 2px;
+}
+
+.ev-slider input::-moz-range-thumb {
+  width: 4px;
+  height: 28px;
+  background: var(--primary);
+  border: 0;
+  border-radius: 2px;
 }
 
 .ev-detail {
   min-height: 9em;
-  margin-top: 14px;
-  padding: 12px 14px;
-  background: var(--background);
-  border: 1px solid var(--rule);
-  border-radius: 6px;
+  margin-top: 16px;
+  padding: 16px 20px;
+  background: var(--surface-container-high);
+  border-radius: var(--radius-l);
 }
 
 .ev-detail h3 {
   margin: 0 0 4px;
-  font-size: 1.05em;
+  font: var(--type-title-medium);
+  letter-spacing: var(--type-title-medium-track);
 }
 
 .ev-detail p {
   margin: 0 0 8px;
-  line-height: 1.4;
 }
 
 .ev-hint {
-  color: var(--text-muted);
+  color: var(--on-surface-variant);
 }
 
 .ev-dims {
   margin: 0;
-  font-size: .9em;
 }
 
 .ev-dims > div {
   display: flex;
   flex-wrap: wrap;
   gap: 2px 12px;
-  padding: 3px 0;
-  border-top: 1px solid var(--rule);
+  padding: 8px 0;
+  border-top: 1px solid var(--outline-variant);
 }
 
 .ev-dims dt {
   flex: 1 1 14em;
-  color: var(--text-muted);
+  color: var(--on-surface-variant);
 }
 
 .ev-dims dd {
@@ -269,14 +321,17 @@
 .ev-status {
   display: inline-block;
   margin-left: 6px;
-  padding: 0 7px;
-  font-size: .8em;
-  border: 1px solid var(--rule);
-  border-radius: 99px;
+  padding: 1px 8px;
+  font: var(--type-label-medium);
+  letter-spacing: var(--type-label-medium-track);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-full);
 }
 
 .ev-status-measured {
-  border-color: var(--project-color);
+  color: var(--on-tertiary-container);
+  background: var(--tertiary-container);
+  border-color: transparent;
 }
 
 .ev-status-estimated {
@@ -284,32 +339,40 @@
 }
 
 .ev-status-assumed {
-  color: var(--text-muted);
+  color: var(--on-surface-variant);
   border-style: dotted;
 }
 
 .ev-note {
   display: block;
   margin-top: 2px;
-  font-size: .9em;
-  color: var(--text-muted);
+  font: var(--type-body-small);
+  letter-spacing: var(--type-body-small-track);
+  color: var(--on-surface-variant);
 }
 
-.ev-parts {
+.diagram .ev-parts {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: 14px 0 0;
+  gap: 16px 8px;
+  margin: 20px 0 0;
   padding: 0;
   list-style: none;
 }
 
+.ev-parts li {
+  margin: 0;
+}
+
 .ev-open {
-  margin-top: 10px;
-  font-size: .9em;
+  margin-top: 4px;
 }
 
 .ev-open summary {
+  padding: 14px 0;
+  font: var(--type-label-large);
+  letter-spacing: var(--type-label-large-track);
+  color: var(--primary);
   cursor: pointer;
 }
 
@@ -322,19 +385,10 @@
   margin-left: auto;
 }
 
-.ev-zoom .ev-part {
-  min-width: 2.4em;
-}
-
-.ev-part:disabled {
-  opacity: .5;
-  cursor: default;
-}
-
 .ev-zoom-level {
   min-width: 3em;
   font-variant-numeric: tabular-nums;
-  color: var(--text-muted);
+  color: var(--on-surface-variant);
 }
 
 /* Fullscreen: the browser's own, or (on a phone that can't) the viewer filling the window */
@@ -358,8 +412,7 @@
   margin: 0;
   padding: 14px 18px;
   overflow: hidden;
-  background: var(--surface);
-  border: 0;
+  background: var(--card);
   border-radius: 0;
 }
 
@@ -413,9 +466,10 @@
   .ev-full .ev-views,
   .ev-full .ev-controls {
     flex-wrap: nowrap;
-    gap: 6px;
-    margin-top: 8px;
-    overflow-x: auto;
+    gap: 8px;
+    margin-top: 0;
+    padding: 8px 2px;
+    overflow: auto hidden;
   }
 
   .ev-full .ev-views > *,
@@ -423,22 +477,16 @@
     flex: none;
   }
 
-  .ev-full .ev-part,
   .ev-full .ev-button {
-    padding: 6px 10px;
     min-width: 0;
-  }
-
-  .ev-full .ev-zoom {
-    gap: 6px;
-    margin-left: 6px;
   }
 
   .ev-full .ev-slider {
     flex: 1 0 90px;
+    order: 0;
   }
 
-  .ev-full .ev-slider span {
+  .ev-full .ev-slider span:not(.ev-track) {
     display: none;
   }
 }

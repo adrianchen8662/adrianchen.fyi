@@ -10,14 +10,16 @@ interface Props {
   ogType?: 'website' | 'article';
   jsonLd?: Record<string, unknown>;
   noindex?: boolean;
+  /** Use the whole page width, for pages that aren't mostly text */
+  wide?: boolean;
 }
 
-const { title, descriptionHtml, metaDescription, ogType, jsonLd, noindex } = Astro.props;
+const { title, descriptionHtml, metaDescription, ogType, jsonLd, noindex, wide = false } = Astro.props;
 const description = metaDescription ?? descriptionHtml?.replace(/<[^>]+>/g, '');
 ---
 <BaseLayout title={title} description={description} ogType={ogType} jsonLd={jsonLd} noindex={noindex}>
   <section class="page">
-    <div class="container">
+    <div class={wide ? 'container' : 'container text-width'}>
       <h1 class="page-title">{title}</h1>
       {descriptionHtml && <p class="page-description" set:html={descriptionHtml} />}
       <slot />

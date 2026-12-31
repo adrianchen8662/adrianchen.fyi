@@ -1,7 +1,9 @@
 ---
 import { render } from 'astro:content';
 import PageLayout from '../../layouts/PageLayout.astro';
+import Icon from '../../components/Icon';
 import PostMeta from '../../components/PostMeta.astro';
+import { arrowBack, arrowForward } from '../../lib/icons';
 import { SITE } from '../../site';
 import { blogOf, excerpt, getPosts, postSlug, postUrl, type Post } from '../../lib/posts';
 
@@ -48,8 +50,18 @@ const jsonLd = {
       </p>
     )}
     <nav class="post-nav" aria-label="More posts">
-      {older && <a class="older" href={postUrl(older)}>&laquo; {older.data.title}</a>}
-      {newer && <a class="newer" href={postUrl(newer)}>{newer.data.title} &raquo;</a>}
+      {older && (
+        <a class="link-card older" href={postUrl(older)}>
+          <Icon path={arrowBack} />
+          <span><small>Older</small><strong>{older.data.title}</strong></span>
+        </a>
+      )}
+      {newer && (
+        <a class="link-card newer" href={postUrl(newer)}>
+          <span><small>Newer</small><strong>{newer.data.title}</strong></span>
+          <Icon path={arrowForward} />
+        </a>
+      )}
     </nav>
   </article>
 </PageLayout>
